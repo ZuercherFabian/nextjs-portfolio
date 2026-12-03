@@ -1,0 +1,197 @@
+.projectImage {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.projectButton {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  background: linear-gradient(to right, #392d7e, #6b5fa8);
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projectButton:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(57, 45, 126, 0.25);
+}
+
+/* Reihe der Vorschaubilder: Reihenfolge wie im Array (links nach rechts) */
+.thumbRow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Kleine Vorschaubilder */
+.thumbWrapper {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(57, 45, 126, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.thumbWrapper:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(57, 45, 126, 0.25);
+}
+
+.thumbWrapper:focus-visible {
+  outline: 2px solid #6b5fa8;
+  outline-offset: 3px;
+}
+
+.thumbImage {
+  display: block;
+  width: 150px;
+  height: 95px;
+  object-fit: cover;
+}
+
+/* Großes Bild in der Projektsektion (klickbar) */
+.featureWrapper {
+  width: 100%;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Tooltip (gleicher Stil wie bei den Skills) */
+.thumbTooltip {
+  position: fixed;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 50;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #392d7e;
+  background: linear-gradient(to right, #fdfcff, #f3f0fb);
+  border: 2px solid rgba(83, 69, 163, 0.2);
+  box-shadow: 0 6px 16px rgba(57, 45, 126, 0.12);
+}
+
+/* Großansicht: Overlay über den gesamten Bildschirm */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 25, 0.85);
+  cursor: zoom-out;
+}
+
+/* Rahmen schrumpft auf die Bildgröße, damit Buttons direkt auf dem Bild liegen */
+.lightboxFrame {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  cursor: default;
+}
+
+.lightboxImage {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Buttons oben rechts, auf dem Bild */
+.lightboxActions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  line-height: 1;
+}
+
+/* Schließen-Button: Verlauf als eigene Ebene, die weich eingeblendet wird */
+.lightboxClose {
+  position: relative;
+  isolation: isolate;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: #6b5fa8;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.lightboxClose::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: linear-gradient(to right, #392d7e, #6b5fa8);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lightboxClose:hover {
+  box-shadow: 0 8px 20px rgba(57, 45, 126, 0.25);
+}
+
+.lightboxClose:hover::before {
+  opacity: 1;
+}
+
+/* Mobil: Buttons oberhalb des Bildes, X im Ruhezustand weiß mit lila Rand */
+@media (max-width: 640px) {
+  .lightboxImage {
+    max-height: calc(90vh - 64px);
+  }
+
+  .lightboxActions {
+    position: static;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .lightboxClose {
+    background: #ffffff;
+    color: #392d7e;
+    border: 1px solid rgba(107, 95, 168, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .lightboxClose:hover {
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(57, 45, 126, 0.25);
+  }
+}
